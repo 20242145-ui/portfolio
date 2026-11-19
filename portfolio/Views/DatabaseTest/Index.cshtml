@@ -1,0 +1,47 @@
+﻿@model List<portfolio.Models.Project>
+
+@{
+    ViewData["Title"] = "Project Database Test";
+}
+
+<h2>Projects Retrieved from Supabase</h2>
+
+@if (Model.Count == 0)
+{
+    <p>No projects found.</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Course Code</th>
+                <th>Course Name</th>
+                <th>Description</th>
+                <th>Project URL</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var project in Model)
+            {
+                <tr>
+                    <td>@project.ProjectId</td>
+                    <td>@project.Title</td>
+                    <td>@project.Category</td>
+                    <td>@project.CourseCode</td>
+                    <td>@project.CourseName</td>
+                    <td>@project.Description</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(project.ProjectUrl))
+                        {
+                            <a href="@project.ProjectUrl" target="_blank">Open Project</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

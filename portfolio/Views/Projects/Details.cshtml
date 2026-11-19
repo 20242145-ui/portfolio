@@ -1,0 +1,56 @@
+﻿@model portfolio.Models.Project
+
+@{
+    ViewData["Title"] = Model.Title;
+    var images = ViewBag.Images as List<portfolio.Models.ProjectImage>;
+}
+
+<div class="container mt-4">
+    <a asp-controller="Projects"
+       asp-action="ByCourse"
+       asp-route-id="@Model.CourseId"
+       class="btn btn-outline-secondary mb-3">
+        Back to Projects
+    </a>
+
+    <h1>@Model.Title</h1>
+
+    <p>
+        <strong>Course:</strong> @Model.CourseCode - @Model.CourseName
+    </p>
+
+    <p>
+        <strong>Category:</strong> @Model.Category
+    </p>
+
+    <p>@Model.Description</p>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ProjectUrl))
+    {
+        <p>
+            <a href="@Model.ProjectUrl" target="_blank" rel="noopener noreferrer">
+                Visit Project
+            </a>
+        </p>
+    }
+
+    <h3 class="mt-4">Project Images</h3>
+
+    @if (images == null || images.Count == 0)
+    {
+        <p>No images available for this project.</p>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var image in images)
+            {
+                <div class="col-md-6 mb-4">
+                    <img src="@image.ImageUrl"
+                         alt="@Model.Title"
+                         class="img-fluid rounded" />
+                </div>
+            }
+        </div>
+    }
+</div>

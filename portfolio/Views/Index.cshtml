@@ -1,0 +1,31 @@
+﻿@model List<portfolio.Models.Course>
+
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<div class="container mt-4">
+    <h1>My Courses</h1>
+    <p>Explore the courses I have taken and the activities I completed.</p>
+
+    <div class="row">
+        @foreach (var course in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@course.CourseCode</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">@course.CourseName</h6>
+                        <p class="card-text">@course.Description</p>
+                        <a asp-controller="Projects"
+                           asp-action="ByCourse"
+                           asp-route-id="@course.CourseId"
+                           class="btn btn-primary">
+                            View Projects
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
