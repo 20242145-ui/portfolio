@@ -1,0 +1,36 @@
+﻿@model portfolio.Models.AdminLoginViewModel
+
+@{
+    ViewData["Title"] = "Admin Login";
+}
+
+<section class="admin-login">
+    <div class="admin-login-panel">
+        <p class="admin-login-label">Portfolio Management</p>
+        <h1>Admin Login</h1>
+        <p class="admin-login-description">Sign in to manage the portfolio.</p>
+
+        <form asp-controller="Admin" asp-action="Login" method="post" class="admin-login-form">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <div class="admin-login-group">
+                <label asp-for="UserNameOrEmail">Username or email</label>
+                <input asp-for="UserNameOrEmail" autocomplete="username" placeholder="Enter your username or email" />
+                <span asp-validation-for="UserNameOrEmail" class="validation-message"></span>
+            </div>
+
+            <div class="admin-login-group">
+                <label asp-for="Password">Password</label>
+                <input asp-for="Password" autocomplete="current-password" placeholder="Enter your password" />
+                <span asp-validation-for="Password" class="validation-message"></span>
+            </div>
+
+            <div class="admin-login-remember">
+                <input asp-for="RememberMe" />
+                <label asp-for="RememberMe">Remember me</label>
+            </div>
+
+            <button type="submit" class="admin-login-button">Log In</button>
+        </form>
+    </div>
+</section>

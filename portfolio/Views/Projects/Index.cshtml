@@ -1,0 +1,79 @@
+﻿@model List<portfolio.Models.Project>
+
+@{
+    ViewData["Title"] = "Projects";
+}
+
+<section class="page-banner">
+    <div class="container">
+        <p class="eyebrow">03 — MY WORK & EXPERIENCES</p>
+        <h1 class="section-title">Projects & <em>Activities.</em></h1>
+        <p class="section-description">
+            A collection of my academic projects, laboratory exercises,
+            quizzes, and activities throughout my Information Technology journey.
+        </p>
+    </div>
+</section>
+
+<section class="section-padding projects-gallery">
+    <div class="container">
+
+        <div class="projects-heading">
+            <div>
+                <p class="eyebrow">EXPLORE MY WORK</p>
+                <h2 class="section-title">Selected Works</h2>
+            </div>
+            <span class="course-count">@Model.Count Projects</span>
+        </div>
+
+        @if (Model.Count == 0)
+        {
+            <div class="empty-state">
+                <h3>No projects available yet.</h3>
+                <p>Projects will appear here once they are added.</p>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var project in Model)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <article class="project-gallery-card">
+                            <div class="project-card-visual">
+                                <span class="project-visual-number">
+                                    @project.ProjectId.ToString("D2")
+                                </span>
+                                <span class="project-visual-category">
+                                    @project.Category
+                                </span>
+                            </div>
+
+                            <div class="project-card-content">
+                                <p class="category-label">
+                                    @project.CourseCode
+                                </p>
+
+                                <h3>@project.Title</h3>
+
+                                <p>
+                                    @(string.IsNullOrWhiteSpace(project.Description)
+                                        ? "An academic activity completed as part of my learning journey."
+                                        : project.Description)
+                                </p>
+
+                                <a asp-controller="Projects"
+                                   asp-action="Details"
+                                   asp-route-id="@project.ProjectId"
+                                   class="course-link">
+                                    VIEW PROJECT <span>→</span>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                }
+            </div>
+        }
+
+    </div>
+</section>

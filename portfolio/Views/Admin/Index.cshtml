@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<section class="admin-dashboard">
+    <div class="admin-dashboard-header">
+        <div>
+            <p class="admin-eyebrow">ADMINISTRATION</p>
+            <h1>Admin Dashboard</h1>
+            <p class="admin-dashboard-subtitle">
+                You are signed in as an administrator.
+            </p>
+        </div>
+
+        <form asp-controller="Admin" asp-action="Logout" method="post">
+            <button type="submit" class="admin-logout-button">Log Out</button>
+        </form>
+    </div>
+
+    <div class="admin-dashboard-links">
+        <a asp-controller="AdminCourses" asp-action="Index" class="admin-dashboard-card">
+            <span class="admin-card-label">CONTENT MANAGEMENT</span>
+            <h2>Manage Courses</h2>
+            <p>Add, update, or remove courses from your portfolio.</p>
+            <span class="admin-card-action">Open Courses →</span>
+        </a>
+
+        <a asp-controller="AdminProjects" asp-action="Index" class="admin-dashboard-card">
+            <span class="admin-card-label">PORTFOLIO MANAGEMENT</span>
+            <h2>Manage Projects</h2>
+            <p>Manage your projects and their images.</p>
+            <span class="admin-card-action">Open Projects →</span>
+        </a>
+    </div>
+</section>

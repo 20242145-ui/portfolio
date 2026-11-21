@@ -1,0 +1,105 @@
+﻿@model portfolio.Models.ProjectImage
+
+@{
+    ViewData["Title"] = "Manage Project Images";
+    var project = ViewBag.Project as portfolio.Models.Project;
+    var images = ViewBag.Images as List<portfolio.Models.ProjectImage>;
+}
+
+<section class="admin-page">
+    <div class="admin-page-header">
+        <div>
+            <p class="admin-eyebrow">PORTFOLIO MANAGEMENT</p>
+            <h1>Manage Images</h1>
+            @if (project != null)
+            {
+                <p class="admin-page-subtitle">Manage images for <strong>@project.Title</strong>.</p>
+            }
+        </div>
+
+        <a asp-action="Index" class="admin-cancel-button">Back to Projects</a>
+    </div>
+
+    @if (TempData["Success"] is string success)
+    {
+        <div class="alert alert-success">@success</div>
+    }
+
+    @if (TempData["Error"] is string error)
+    {
+        <div class="alert alert-danger">@error</div>
+    }
+
+    <div class="admin-form-card admin-image-form-card">
+        <div class="admin-table-heading">
+            <h2>Add Image</h2>
+            <p>Paste the image URL you want to add to this project.</p>
+        </div>
+
+        <form asp-action="AddImage" method="post" class="admin-form">
+            <input asp-for="ProjectId" type="hidden" />
+
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <div class="admin-form-group">
+                <label asp-for="ImageUrl">Image URL</label>
+                <input asp-for="ImageUrl" placeholder="https://example.com/image.jpg" />
+                <span asp-validation-for="ImageUrl" class="validation-message"></span>
+            </div>
+
+            <div class="admin-form-actions">
+                <button type="submit" class="admin-primary-button">Add Image</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="admin-images-section">
+        <div class="admin-table-heading">
+            <div>
+                <h2>Existing Images</h2>
+                <p>@(images?.Count ?? 0) image(s) added</p>
+            </div>
+        </div>
+
+        @if (images == null || images.Count == 0)
+        {
+            <div class="admin-empty-state">
+                <h3>No images added yet</h3>
+                <p>Add an image URL above to display images for this project.</p>
+            </div>
+        }
+        else
+        {
+            <div class="admin-image-grid">
+                @foreach (var image in images)
+                {
+                    <article class="admin-image-card">
+                        <div class="admin-image-preview">
+                            <img src="@image.ImageUrl" alt="Project image" loading="lazy" />
+                        </div>
+
+                        <div class="admin-image-details">
+                            <a href="@image.ImageUrl" target="_blank" rel="noopener noreferrer" class="admin-table-link">
+                                Open image ↗
+                            </a>
+
+                            <form asp-action="DeleteImage"
+                                  asp-route-id="@image.ImageId"
+                                  asp-route-projectId="@image.ProjectId"
+                                  method="post"
+                                  onsubmit="return confirm('Delete this image?');">
+                                <button type="submit" class="admin-action-button admin-action-danger">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

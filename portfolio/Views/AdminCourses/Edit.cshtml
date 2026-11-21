@@ -1,0 +1,55 @@
+﻿@model portfolio.Models.Course
+
+@{
+    ViewData["Title"] = "Edit Course";
+}
+
+<section class="admin-page">
+    <div class="admin-page-header">
+        <div>
+            <p class="admin-eyebrow">CONTENT MANAGEMENT</p>
+            <h1>Edit Course</h1>
+            <p class="admin-page-subtitle">Update the details for this course.</p>
+        </div>
+    </div>
+
+    <div class="admin-form-card">
+        <form asp-controller="AdminCourses"
+              asp-action="Edit"
+              asp-route-id="@Model.CourseId"
+              method="post"
+              class="admin-form">
+
+            <input asp-for="CourseId" type="hidden" />
+
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <div class="admin-form-group">
+                <label asp-for="CourseCode">Course Code</label>
+                <input asp-for="CourseCode" placeholder="Enter course code" />
+                <span asp-validation-for="CourseCode" class="validation-message"></span>
+            </div>
+
+            <div class="admin-form-group">
+                <label asp-for="CourseName">Course Name</label>
+                <input asp-for="CourseName" placeholder="Enter course name" />
+                <span asp-validation-for="CourseName" class="validation-message"></span>
+            </div>
+
+            <div class="admin-form-group">
+                <label asp-for="Description">Description</label>
+                <textarea asp-for="Description" rows="5" placeholder="Enter a short description"></textarea>
+                <span asp-validation-for="Description" class="validation-message"></span>
+            </div>
+
+            <div class="admin-form-actions">
+                <button type="submit" class="admin-primary-button">Save Changes</button>
+                <a asp-controller="AdminCourses" asp-action="Index" class="admin-cancel-button">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

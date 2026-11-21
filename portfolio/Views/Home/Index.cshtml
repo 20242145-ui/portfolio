@@ -1,8 +1,122 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="showcase-section">
+    <div class="showcase-heading">
+        <p class="eyebrow">WELCOME TO MY PERSONAL PORTFOLIO</p>
+        <h1 class="showcase-main-title">
+            Learning, Creating, <span>Growing.</span>
+        </h1>
+        <p class="showcase-intro">
+            An overview of my academic journey and experiences
+            as an Information Technology student.
+        </p>
+    </div>
+
+    <div id="portfolioShowcase" class="carousel slide" data-bs-interval="false">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#portfolioShowcase" data-bs-slide-to="0" class="active" aria-current="true" aria-label="About"></button>
+            <button type="button" data-bs-target="#portfolioShowcase" data-bs-slide-to="1" aria-label="Courses"></button>
+            <button type="button" data-bs-target="#portfolioShowcase" data-bs-slide-to="2" aria-label="Projects"></button>
+            <button type="button" data-bs-target="#portfolioShowcase" data-bs-slide-to="3" aria-label="Contact"></button>
+        </div>
+
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <div class="showcase-slide slide-about">
+                    <div class="slide-content">
+                        <p class="eyebrow">01 — GET TO KNOW ME</p>
+                        <h2>Behind the <em>journey.</em></h2>
+                        <p>
+                            A little introduction about who I am,
+                            my educational background, and my journey
+                            as an Information Technology student.
+                        </p>
+                        <a asp-controller="Home" asp-action="About"
+                           class="showcase-button">
+                            ABOUT ME <span>→</span>
+                        </a>
+                    </div>
+                    <div class="slide-number">01</div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="showcase-slide slide-courses">
+                    <div class="slide-content">
+                        <p class="eyebrow">02 — WHAT I'VE LEARNED</p>
+                        <h2>Every course, <em>a new discovery.</em></h2>
+                        <p>
+                            Explore the subjects I have taken,
+                            the lessons I have learned, and the
+                            academic activities I have completed.
+                        </p>
+                        <a asp-controller="Courses" asp-action="Index"
+                           class="showcase-button">
+                            EXPLORE COURSES <span>→</span>
+                        </a>
+                    </div>
+                    <div class="slide-number">02</div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="showcase-slide slide-projects">
+                    <div class="slide-content">
+                        <p class="eyebrow">03 — WORK & EXPERIENCES</p>
+                        <h2>Ideas turned <em>into projects.</em></h2>
+                        <p>
+                            A collection of my projects, laboratory
+                            exercises, quizzes, and activities
+                            throughout my studies.
+                        </p>
+                        <a asp-controller="Projects" asp-action="Index"
+                           class="showcase-button">
+                            VIEW PROJECTS <span>→</span>
+                        </a>
+                    </div>
+                    <div class="slide-number">03</div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="showcase-slide slide-contact">
+                    <div class="slide-content">
+                        <p class="eyebrow">04 — LET'S CONNECT</p>
+                        <h2>Let's start a <em>conversation.</em></h2>
+                        <p>
+                            Thank you for visiting my portfolio.
+                            Feel free to explore my work and
+                            get in touch.
+                        </p>
+                        <a asp-controller="Contact" asp-action="Index"
+                           class="showcase-button">
+                            CONTACT ME <span>→</span>
+                        </a>
+                    </div>
+                    <div class="slide-number">04</div>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button"
+                data-bs-target="#portfolioShowcase" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+
+        <button class="carousel-control-next" type="button"
+                data-bs-target="#portfolioShowcase" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <div class="showcase-bottom">
+        <span>AN INFORMATION TECHNOLOGY STUDENT PORTFOLIO</span>
+        <span>SCROLL THROUGH MY JOURNEY ↓</span>
+    </div>
+</section>

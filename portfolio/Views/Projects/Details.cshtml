@@ -5,52 +5,74 @@
     var images = ViewBag.Images as List<portfolio.Models.ProjectImage>;
 }
 
-<div class="container mt-4">
-    <a asp-controller="Projects"
-       asp-action="ByCourse"
-       asp-route-id="@Model.CourseId"
-       class="btn btn-outline-secondary mb-3">
-        Back to Projects
-    </a>
+<section class="project-details-page">
+    <div class="container project-details-container">
+        <a asp-controller="Projects"
+           asp-action="ByCourse"
+           asp-route-id="@Model.CourseId"
+           class="project-back-link">
+            <span aria-hidden="true">←</span> Back to Projects
+        </a>
 
-    <h1>@Model.Title</h1>
+        <article class="project-details-card">
+            <header class="project-details-header">
+                <p class="project-eyebrow">PROJECT DETAILS</p>
+                <h1>@Model.Title</h1>
+                <p class="project-subtitle">
+                    @Model.CourseCode — @Model.CourseName
+                </p>
+            </header>
 
-    <p>
-        <strong>Course:</strong> @Model.CourseCode - @Model.CourseName
-    </p>
+            <div class="project-details-content">
+                <div class="project-info">
+                    <div class="project-info-item">
+                        <span class="project-info-label">Category</span>
+                        <span class="project-info-value">@Model.Category</span>
+                    </div>
 
-    <p>
-        <strong>Category:</strong> @Model.Category
-    </p>
+                    <div class="project-description">
+                        <h2>About this project</h2>
+                        <p>@Model.Description</p>
+                    </div>
 
-    <p>@Model.Description</p>
-
-    @if (!string.IsNullOrWhiteSpace(Model.ProjectUrl))
-    {
-        <p>
-            <a href="@Model.ProjectUrl" target="_blank" rel="noopener noreferrer">
-                Visit Project
-            </a>
-        </p>
-    }
-
-    <h3 class="mt-4">Project Images</h3>
-
-    @if (images == null || images.Count == 0)
-    {
-        <p>No images available for this project.</p>
-    }
-    else
-    {
-        <div class="row">
-            @foreach (var image in images)
-            {
-                <div class="col-md-6 mb-4">
-                    <img src="@image.ImageUrl"
-                         alt="@Model.Title"
-                         class="img-fluid rounded" />
+                    @if (!string.IsNullOrWhiteSpace(Model.ProjectUrl))
+                    {
+                        <a href="@Model.ProjectUrl"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="project-visit-link">
+                            Visit Project <span aria-hidden="true">↗</span>
+                        </a>
+                    }
                 </div>
-            }
-        </div>
-    }
-</div>
+
+                <section class="project-images-section">
+                    <div class="project-section-heading">
+                        <p class="project-eyebrow">VISUAL PREVIEW</p>
+                        <h2>Project Images</h2>
+                    </div>
+
+                    @if (images == null || images.Count == 0)
+                    {
+                        <div class="project-empty-images">
+                            No images available for this project.
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="project-image-grid">
+                            @foreach (var image in images)
+                            {
+                                <figure class="project-image-frame">
+                                    <img src="@image.ImageUrl"
+                                         alt="@Model.Title project image"
+                                         loading="lazy" />
+                                </figure>
+                            }
+                        </div>
+                    }
+                </section>
+            </div>
+        </article>
+    </div>
+</section>

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿
+using Microsoft.AspNetCore.Mvc;
 using portfolio.Data;
 
 namespace portfolio.Controllers
@@ -17,6 +18,13 @@ namespace portfolio.Controllers
             _projectRepository = projectRepository;
             _courseRepository = courseRepository;
             _imageRepository = imageRepository;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var projects = await _projectRepository.GetAllAsync();
+
+            return View(projects);
         }
 
         public async Task<IActionResult> ByCourse(int id)

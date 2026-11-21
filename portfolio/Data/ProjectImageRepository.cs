@@ -1,5 +1,4 @@
-﻿
-using Npgsql;
+﻿using Npgsql;
 using portfolio.Models;
 
 namespace portfolio.Data
@@ -42,6 +41,38 @@ namespace portfolio.Data
             }
 
             return images;
+        }
+
+        public async Task<int> CreateAsync(ProjectImage image)
+        {
+            await using var connection = await _dataSource.OpenConnectionAsync();
+
+            const string sql = """
+                INSERT INTO portfolio.project_image (project_id, image_url)
+                VALUES (@projectId, @imageUrl)
+                RETURNING image_id
+                """;
+
+            await using var command = new NpgsqlCommand(sql, connection);
+            command.Parameters.AddWithValue("projectId", image.ProjectId);
+            command.Parameters.AddWithValue("imageUrl", image.ImageUrl);
+
+            return (int)(await command.ExecuteScalarAsync())!;
+        }
+
+        public async Task<bool> DeleteAsync(int imageId)
+        {
+            await using var connection = await _dataSource.OpenConnectionAsync();
+
+            const string sql = """
+                DELETE FROM portfolio.project_image
+                WHERE image_id = @imageId
+                """;
+
+            await using var command = new NpgsqlCommand(sql, connection);
+            command.Parameters.AddWithValue("imageId", imageId);
+
+            return await command.ExecuteNonQueryAsync() > 0;
         }
     }
 }

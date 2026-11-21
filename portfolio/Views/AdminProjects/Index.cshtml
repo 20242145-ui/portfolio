@@ -1,0 +1,93 @@
+﻿@model List<portfolio.Models.Project>
+
+@{
+    ViewData["Title"] = "Manage Projects";
+}
+
+<section class="admin-page">
+    <div class="admin-page-header">
+        <div>
+            <p class="admin-eyebrow">PORTFOLIO MANAGEMENT</p>
+            <h1>Manage Projects</h1>
+            <p class="admin-page-subtitle">View and manage the projects displayed on your portfolio.</p>
+        </div>
+
+        <a asp-action="Create" class="admin-primary-button">+ Add Project</a>
+    </div>
+
+    @if (TempData["Success"] is string success)
+    {
+        <div class="alert alert-success">@success</div>
+    }
+
+    @if (TempData["Error"] is string error)
+    {
+        <div class="alert alert-danger">@error</div>
+    }
+
+    <div class="admin-table-card">
+        <div class="admin-table-heading">
+            <div>
+                <h2>All Projects</h2>
+                <p>@Model.Count project(s)</p>
+            </div>
+        </div>
+
+        @if (Model.Count == 0)
+        {
+            <div class="admin-empty-state">
+                <h3>No projects yet</h3>
+                <p>Add your first project to start building your portfolio.</p>
+                <a asp-action="Create" class="admin-primary-button">Add Project</a>
+            </div>
+        }
+        else
+        {
+            <div class="admin-table-scroll">
+                <table class="table admin-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Course</th>
+                            <th>Category</th>
+                            <th>Project URL</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var project in Model)
+                        {
+                            <tr>
+                                <td class="admin-project-title">@project.Title</td>
+                                <td>@project.CourseCode - @project.CourseName</td>
+                                <td>
+                                    <span class="admin-category">@project.Category</span>
+                                </td>
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(project.ProjectUrl))
+                                    {
+                                        <a href="@project.ProjectUrl" target="_blank" rel="noopener noreferrer" class="admin-table-link">View project ↗</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="admin-muted">—</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="admin-table-actions">
+                                        <a asp-action="Edit" asp-route-id="@project.ProjectId" class="admin-action-button">Edit</a>
+                                        <a asp-action="ManageImages" asp-route-id="@project.ProjectId" class="admin-action-button admin-action-secondary">Images</a>
+                                        <form asp-action="Delete" asp-route-id="@project.ProjectId" method="post" onsubmit="return confirm('Delete this project?');">
+                                            <button type="submit" class="admin-action-button admin-action-danger">Delete</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+    </div>
+</section>

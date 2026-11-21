@@ -1,0 +1,70 @@
+﻿@model portfolio.Models.Project
+
+@{
+    ViewData["Title"] = "Add Project";
+    var courses = ViewBag.Courses as List<portfolio.Models.Course>;
+}
+
+<section class="admin-page">
+    <div class="admin-page-header">
+        <div>
+            <p class="admin-eyebrow">PORTFOLIO MANAGEMENT</p>
+            <h1>Add Project</h1>
+            <p class="admin-page-subtitle">Enter the project details to add it to your portfolio.</p>
+        </div>
+    </div>
+
+    <div class="admin-form-card">
+        <form asp-action="Create" method="post" class="admin-form">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <div class="admin-form-group">
+                <label asp-for="Title"></label>
+                <input asp-for="Title" placeholder="Enter project title" />
+                <span asp-validation-for="Title" class="validation-message"></span>
+            </div>
+
+            <div class="admin-form-group">
+                <label asp-for="CourseId">Course</label>
+                <select asp-for="CourseId">
+                    <option value="">Select a course</option>
+                    @if (courses != null)
+                    {
+                        @foreach (var course in courses)
+                        {
+                            <option value="@course.CourseId">@course.CourseCode - @course.CourseName</option>
+                        }
+                    }
+                </select>
+                <span asp-validation-for="CourseId" class="validation-message"></span>
+            </div>
+
+            <div class="admin-form-group">
+                <label asp-for="Category"></label>
+                <input asp-for="Category" placeholder="e.g. Web Development" />
+                <span asp-validation-for="Category" class="validation-message"></span>
+            </div>
+
+            <div class="admin-form-group">
+                <label asp-for="Description"></label>
+                <textarea asp-for="Description" rows="5" placeholder="Describe your project"></textarea>
+                <span asp-validation-for="Description" class="validation-message"></span>
+            </div>
+
+            <div class="admin-form-group">
+                <label asp-for="ProjectUrl">Project URL</label>
+                <input asp-for="ProjectUrl" placeholder="https://..." />
+                <span asp-validation-for="ProjectUrl" class="validation-message"></span>
+            </div>
+
+            <div class="admin-form-actions">
+                <button type="submit" class="admin-primary-button">Create Project</button>
+                <a asp-action="Index" class="admin-cancel-button">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

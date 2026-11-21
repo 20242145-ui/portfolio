@@ -1,0 +1,98 @@
+﻿@model IEnumerable<portfolio.Models.Course>
+
+@{
+    ViewData["Title"] = "Manage Courses";
+}
+
+<section class="admin-page">
+    <div class="admin-page-header">
+        <div>
+            <p class="admin-eyebrow">CONTENT MANAGEMENT</p>
+            <h1>Manage Courses</h1>
+            <p class="admin-page-subtitle">Add and manage the courses shown on your portfolio.</p>
+        </div>
+
+        <a asp-controller="AdminCourses" asp-action="Create" class="admin-primary-button">
+            + Add Course
+        </a>
+    </div>
+
+    @if (TempData["Success"] is string success)
+    {
+        <div class="alert alert-success">@success</div>
+    }
+
+    @if (TempData["Error"] is string error)
+    {
+        <div class="alert alert-danger">@error</div>
+    }
+
+    <div class="admin-table-card">
+        <div class="admin-table-heading">
+            <div>
+                <h2>All Courses</h2>
+                <p>@Model.Count() course(s)</p>
+            </div>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="admin-empty-state">
+                <h3>No courses yet</h3>
+                <p>Add your first course to start building your portfolio.</p>
+                <a asp-controller="AdminCourses" asp-action="Create" class="admin-primary-button">
+                    Add Course
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="admin-table-scroll">
+                <table class="table admin-table">
+                    <thead>
+                        <tr>
+                            <th>Course Code</th>
+                            <th>Course Name</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var course in Model)
+                        {
+                            <tr>
+                                <td class="admin-course-code">@course.CourseCode</td>
+                                <td class="admin-course-name">@course.CourseName</td>
+                                <td class="admin-course-description">@course.Description</td>
+                                <td>
+                                    <div class="admin-table-actions">
+                                        <a asp-controller="AdminCourses"
+                                           asp-action="Edit"
+                                           asp-route-id="@course.CourseId"
+                                           class="admin-action-button">
+                                            Edit
+                                        </a>
+
+                                        <form asp-controller="AdminCourses"
+                                              asp-action="Delete"
+                                              asp-route-id="@course.CourseId"
+                                              method="post"
+                                              onsubmit="return confirm('Delete this course?');">
+                                            <button type="submit" class="admin-action-button admin-action-danger">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+    <a asp-controller="Admin" asp-action="Index" class="admin-back-link">
+        ← Back to Admin Dashboard
+    </a>
+</section>
