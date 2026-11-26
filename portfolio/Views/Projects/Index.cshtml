@@ -2,6 +2,9 @@
 
 @{
     ViewData["Title"] = "Projects";
+
+    var projectImages = ViewBag.ProjectImages
+        as Dictionary<int, List<portfolio.Models.ProjectImage>>;
 }
 
 <section class="page-banner">
@@ -23,6 +26,7 @@
                 <p class="eyebrow">EXPLORE MY WORK</p>
                 <h2 class="section-title">Selected Works</h2>
             </div>
+
             <span class="course-count">@Model.Count Projects</span>
         </div>
 
@@ -38,18 +42,30 @@
             <div class="row g-4">
                 @foreach (var project in Model)
                 {
+                    var images = projectImages != null &&
+                                 projectImages.ContainsKey(project.ProjectId)
+                        ? projectImages[project.ProjectId]
+                        : null;
+
+                    var previewImage = images?.FirstOrDefault();
+
                     <div class="col-md-6 col-lg-4">
                         <article class="project-gallery-card">
+
                             <div class="project-card-visual">
-                                <span class="project-visual-number">
-                                    @project.ProjectId.ToString("D2")
-                                </span>
-                                <span class="project-visual-category">
-                                    @project.Category
-                                </span>
+                                @if (previewImage != null)
+                                {
+                                    <img src="@previewImage.ImageUrl"
+                                         alt="Preview of @project.Title"
+                                         class="project-card-image" />
+                                }
                             </div>
 
                             <div class="project-card-content">
+                                <span class="project-visual-category">
+                                    @project.Category
+                                </span>
+
                                 <p class="category-label">
                                     @project.CourseCode
                                 </p>
@@ -69,6 +85,7 @@
                                     VIEW PROJECT <span>→</span>
                                 </a>
                             </div>
+
                         </article>
                     </div>
                 }

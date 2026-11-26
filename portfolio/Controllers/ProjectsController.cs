@@ -1,6 +1,6 @@
-﻿
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using portfolio.Data;
+using portfolio.Models;
 
 namespace portfolio.Controllers
 {
@@ -23,6 +23,16 @@ namespace portfolio.Controllers
         public async Task<IActionResult> Index()
         {
             var projects = await _projectRepository.GetAllAsync();
+
+            var projectImages = new Dictionary<int, List<ProjectImage>>();
+
+            foreach (var project in projects)
+            {
+                projectImages[project.ProjectId] =
+                    await _imageRepository.GetByProjectIdAsync(project.ProjectId);
+            }
+
+            ViewBag.ProjectImages = projectImages;
 
             return View(projects);
         }

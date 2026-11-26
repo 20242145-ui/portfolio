@@ -4,34 +4,49 @@
     ViewData["Title"] = "Course Projects";
 }
 
-<div class="container mt-4">
-    <h1>@ViewBag.CourseName</h1>
-    <p>Projects and activities completed under this course.</p>
+<div class="course-projects-page">
+    <div class="course-projects-header">
+        <span class="course-eyebrow">COURSE PORTFOLIO</span>
+        <h1>@ViewBag.CourseName</h1>
+        <p>Projects and activities completed under this course.</p>
+    </div>
 
-    @if (Model.Count == 0)
+    @if (Model == null || Model.Count == 0)
     {
-        <p>No projects available for this course yet.</p>
+        <div class="course-empty-state">
+            <h3>No projects yet</h3>
+            <p>Projects and activities for this course will appear here.</p>
+        </div>
     }
     else
     {
-        <div class="row">
+        <div class="course-projects-grid">
             @foreach (var project in Model)
             {
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <span class="badge bg-secondary">@project.Category</span>
-                            <h5 class="card-title mt-2">@project.Title</h5>
-                            <p class="card-text">@project.Description</p>
-                            <a asp-controller="Projects"
-                               asp-action="Details"
-                               asp-route-id="@project.ProjectId"
-                               class="btn btn-primary">
-                                View Details
-                            </a>
-                        </div>
+                <article class="course-project-card">
+                    <div class="course-project-image course-project-image-placeholder">
+                        <span>PROJECT</span>
                     </div>
-                </div>
+
+                    <div class="course-project-content">
+                        <span class="course-project-category">
+                            @project.Category
+                        </span>
+
+                        <h2>@project.Title</h2>
+
+                        <p class="course-project-description">
+                            @project.Description
+                        </p>
+
+                        <a asp-controller="Projects"
+                           asp-action="Details"
+                           asp-route-id="@project.ProjectId"
+                           class="course-project-button">
+                            View Details <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </article>
             }
         </div>
     }
