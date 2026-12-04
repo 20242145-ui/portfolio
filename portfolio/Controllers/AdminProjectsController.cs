@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using System.Text.RegularExpressions;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Npgsql;
 using portfolio.Data;
@@ -26,11 +27,24 @@ namespace portfolio.Controllers
             _logger = logger;
         }
 
+
         public async Task<IActionResult> Index()
         {
             var projects = await _projectRepository.GetAllAsync();
+
+            var projectImages = new Dictionary<int, List<ProjectImage>>();
+
+            foreach (var project in projects)
+            {
+                projectImages[project.ProjectId] =
+                    await _projectImageRepository.GetByProjectIdAsync(project.ProjectId);
+            }
+
+            ViewBag.ProjectImages = projectImages;
+
             return View(projects);
         }
+
 
         [HttpGet]
         public async Task<IActionResult> Create()
@@ -39,20 +53,87 @@ namespace portfolio.Controllers
             return View(new Project());
         }
 
+
+
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Project project)
+        public async Task<IActionResult> Edit(
+            int id,
+            Project project,
+            string? imageUrls,
+            List<int>? removeImageIds)
         {
+            if (id != project.ProjectId)
+            {
+                return BadRequest();
+            }
+
+            var allowedCategories = new[]
+            {
+        "Course Project",
+        "Portfolio",
+        "Activities"
+    };
+
+            if (!allowedCategories.Contains(project.Category))
+            {
+                ModelState.AddModelError(
+                    nameof(project.Category),
+                    "Please select a valid category.");
+            }
+
+            var urls = (imageUrls ?? string.Empty)
+    .Split(new[] { "\r\n", "\n" },
+        StringSplitOptions.RemoveEmptyEntries)
+    .Select(url => url.Trim())
+    .Where(url => !string.IsNullOrWhiteSpace(url))
+    .ToList();
+
+            for (int i = 0; i < urls.Count; i++)
+            {
+                if (!Regex.IsMatch(
+                    urls[i],
+                    @"^https?://[^\s]+$",
+                    RegexOptions.IgnoreCase))
+                {
+                    ModelState.AddModelError(
+                        "imageUrls",
+                        $"Image URL on line {i + 1} is invalid.");
+                }
+            }
+
+            if (urls.Distinct(StringComparer.OrdinalIgnoreCase).Count() != urls.Count)
+            {
+                ModelState.AddModelError(
+                    "imageUrls",
+                    "Duplicate image URLs are not allowed.");
+            }
+
             if (!ModelState.IsValid)
             {
                 await LoadCoursesAsync();
+                ViewBag.Images =
+                    await _projectImageRepository.GetByProjectIdAsync(id);
+                ViewBag.ImageUrls = imageUrls;
+
                 return View(project);
             }
 
             try
             {
-                await _projectRepository.CreateAsync(project);
-                TempData["Success"] = "Project created successfully.";
+                var updated = await _projectRepository.UpdateWithImagesAsync(
+                    project,
+                    urls,
+                    removeImageIds ?? new List<int>());
+
+                if (!updated)
+                {
+                    return NotFound();
+                }
+
+                TempData["Success"] =
+                    "Project details and images updated successfully.";
+
                 return RedirectToAction(nameof(Index));
             }
             catch (PostgresException ex) when (ex.SqlState == "23503")
@@ -60,21 +141,32 @@ namespace portfolio.Controllers
                 ModelState.AddModelError(
                     nameof(project.CourseId),
                     "Please select a valid course.");
-
-                await LoadCoursesAsync();
-                return View(project);
+            }
+            catch (PostgresException ex) when (ex.SqlState == "23505")
+            {
+                ModelState.AddModelError(
+                    "imageUrls",
+                    "One or more image URLs already exist for this project.");
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error creating a project.");
+                _logger.LogError(ex, "Error updating project and images.");
+
                 ModelState.AddModelError(
                     string.Empty,
-                    "The project could not be created. Please try again.");
-
-                await LoadCoursesAsync();
-                return View(project);
+                    "The project could not be updated. Please try again.");
             }
+
+            await LoadCoursesAsync();
+            ViewBag.Images =
+                await _projectImageRepository.GetByProjectIdAsync(id);
+            ViewBag.ImageUrls = imageUrls;
+
+            return View(project);
         }
+
+
+
 
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
@@ -87,56 +179,12 @@ namespace portfolio.Controllers
             }
 
             await LoadCoursesAsync();
+
+            ViewBag.Images = await _projectImageRepository.GetByProjectIdAsync(id);
+
             return View(project);
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, Project project)
-        {
-            if (id != project.ProjectId)
-            {
-                return BadRequest();
-            }
-
-            if (!ModelState.IsValid)
-            {
-                await LoadCoursesAsync();
-                return View(project);
-            }
-
-            try
-            {
-                var updated = await _projectRepository.UpdateAsync(project);
-
-                if (!updated)
-                {
-                    return NotFound();
-                }
-
-                TempData["Success"] = "Project updated successfully.";
-                return RedirectToAction(nameof(Index));
-            }
-            catch (PostgresException ex) when (ex.SqlState == "23503")
-            {
-                ModelState.AddModelError(
-                    nameof(project.CourseId),
-                    "Please select a valid course.");
-
-                await LoadCoursesAsync();
-                return View(project);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error updating a project.");
-                ModelState.AddModelError(
-                    string.Empty,
-                    "The project could not be updated. Please try again.");
-
-                await LoadCoursesAsync();
-                return View(project);
-            }
-        }
 
         [HttpPost]
         [ValidateAntiForgeryToken]

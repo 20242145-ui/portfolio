@@ -1,124 +1,123 @@
-﻿@{
+﻿@model List<portfolio.Models.Project>
+
+@{
     ViewData["Title"] = "Home";
+
+    var projects = Model ?? new List<portfolio.Models.Project>();
+
+    var projectImages =
+        ViewBag.ProjectImages as Dictionary<int, List<portfolio.Models.ProjectImage>>
+        ?? new Dictionary<int, List<portfolio.Models.ProjectImage>>();
 }
 
 <section class="showcase-section">
+
+    <!-- INTRODUCTION -->
     <div class="showcase-heading">
         <p class="eyebrow">WELCOME TO MY PERSONAL PORTFOLIO</p>
+
         <h1 class="showcase-main-title">
             A Collection of My <span>Academic Work.</span>
         </h1>
-        <p class="showcase-intro">
-            Welcome to my academic portfolio. This collection highlights the projects 
-            I have completed as an Information Technology student. It reflects my ongoing learning, developing 
-            technical skills, and commitment to applying classroom knowledge to practical work.
-        </p>
     </div>
 
-    <div id="portfolioShowcase" class="carousel slide" data-bs-interval="false">
-        <div class="carousel-indicators">
-            <button type="button" data-bs-target="#portfolioShowcase" data-bs-slide-to="0" class="active" aria-current="true" aria-label="About"></button>
-            <button type="button" data-bs-target="#portfolioShowcase" data-bs-slide-to="1" aria-label="Courses"></button>
-            <button type="button" data-bs-target="#portfolioShowcase" data-bs-slide-to="2" aria-label="Projects"></button>
-            <button type="button" data-bs-target="#portfolioShowcase" data-bs-slide-to="3" aria-label="Contact"></button>
+    <!-- FEATURED PROJECTS -->
+    <section class="featured-projects">
+
+        <div class="featured-projects-heading">
+            <span></span>
+            <h2>FEATURED PROJECTS</h2>
+            <span></span>
         </div>
 
-        <div class="carousel-inner">
+        @if (projects.Count > 0)
+        {
+            <div class="project-coverflow" id="projectCoverflow">
 
-            <div class="carousel-item active">
-                <div class="showcase-slide slide-about">
-                    <div class="slide-content">
-                        <p class="eyebrow">01 — GET TO KNOW ME</p>
-                        <h2>My journey in <em>Information Technology.</em></h2>
-                        <p>
-                            A little introduction about who I am,
-                            my educational background, and my journey
-                            as an Information Technology student.
-                        </p>
-                        <a asp-controller="Home" asp-action="About"
-                           class="showcase-button">
-                            ABOUT ME <span>→</span>
-                        </a>
-                    </div>
-                    <div class="slide-number">01</div>
+                <!-- TOP NAVIGATION -->
+                <div class="coverflow-controls">
+                    <button type="button"
+                            class="coverflow-arrow"
+                            id="coverflowPrev"
+                            aria-label="Previous projects">
+                        &#8249;
+                    </button>
+
+                    <button type="button"
+                            class="coverflow-arrow"
+                            id="coverflowNext"
+                            aria-label="Next projects">
+                        &#8250;
+                    </button>
                 </div>
-            </div>
 
-            <div class="carousel-item">
-                <div class="showcase-slide slide-courses">
-                    <div class="slide-content">
-                        <p class="eyebrow">02 — WHAT I'VE LEARNED</p>
-                         <h2>Learning through <em>every experience.</em></h2>
-    <p>
-                        <p>
-                            Explore the subjects I have taken,
-                            the lessons I have learned, and the
-                            academic activities I have completed.
-                        </p>
-                        <a asp-controller="Courses" asp-action="Index"
-                           class="showcase-button">
-                            EXPLORE COURSES <span>→</span>
+                <!-- PROJECT CARDS -->
+                <div class="coverflow-stage" id="coverflowStage">
+
+                    @foreach (var project in projects)
+                    {
+                        var images = projectImages.ContainsKey(project.ProjectId)
+                            ? projectImages[project.ProjectId]
+                            : new List<portfolio.Models.ProjectImage>();
+
+                        var firstImage = images.FirstOrDefault();
+
+                        <a asp-controller="Projects"
+                           asp-action="Index"
+                           class="coverflow-card">
+
+                            <div class="coverflow-image">
+
+                                @if (firstImage != null)
+                                {
+                                    <img src="@firstImage.ImageUrl"
+                                         alt="@project.Title"
+                                         loading="lazy" />
+                                }
+                                else
+                                {
+                                    <div class="coverflow-placeholder">
+                                        <span>PROJECT</span>
+                                    </div>
+                                }
+
+                            </div>
+
+                            <div class="coverflow-title">
+                                <h3>@project.Title</h3>
+                            </div>
+
                         </a>
-                    </div>
-                    <div class="slide-number">02</div>
+                    }
+
                 </div>
-            </div>
 
-            <div class="carousel-item">
-                <div class="showcase-slide slide-projects">
-                    <div class="slide-content">
-                        <p class="eyebrow">03 — WORK & EXPERIENCES</p>
-                        <h2>From concept to <em>creation.</em></h2>
-                        <p>
-                            A collection of my projects, laboratory
-                            exercises, quizzes, and activities
-                            throughout my studies.
-                        </p>
-                        <a asp-controller="Projects" asp-action="Index"
-                           class="showcase-button">
-                            VIEW PROJECTS <span>→</span>
-                        </a>
-                    </div>
-                    <div class="slide-number">03</div>
+                <!-- BOTTOM INDICATORS -->
+                <div class="coverflow-indicators"
+                     id="coverflowIndicators"
+                     aria-label="Project slide indicators">
                 </div>
+
             </div>
-
-            <div class="carousel-item">
-                <div class="showcase-slide slide-contact">
-                    <div class="slide-content">
-                        <p class="eyebrow">04 — LET'S CONNECT</p>
-                        <h2>Let's start a <em>conversation.</em></h2>
-                        <p>
-                            Thank you for visiting my portfolio.
-                            Feel free to explore my work and
-                            get in touch.
-                        </p>
-                        <a asp-controller="Contact" asp-action="Index"
-                           class="showcase-button">
-                            CONTACT ME <span>→</span>
-                        </a>
-                    </div>
-                    <div class="slide-number">04</div>
-                </div>
+        }
+        else
+        {
+            <div class="featured-projects-empty">
+                <h3>No projects to display yet.</h3>
+                <p>Projects added to your portfolio will appear here.</p>
             </div>
+        }
 
-        </div>
+    </section>
 
-        <button class="carousel-control-prev" type="button"
-                data-bs-target="#portfolioShowcase" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Previous</span>
-        </button>
-
-        <button class="carousel-control-next" type="button"
-                data-bs-target="#portfolioShowcase" data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Next</span>
-        </button>
-    </div>
-
+    <!-- BOTTOM LABEL -->
     <div class="showcase-bottom">
         <span>AN INFORMATION TECHNOLOGY STUDENT PORTFOLIO</span>
-        <span>SCROLL THROUGH MY JOURNEY ↓</span>
+        <span>EXPLORE MY ACADEMIC JOURNEY ↓</span>
     </div>
+
 </section>
+
+@section Scripts {
+    <script src="~/js/project-coverflow.js" asp-append-version="true"></script>
+}

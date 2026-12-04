@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿
+using System.ComponentModel.DataAnnotations;
 
 namespace portfolio.Models
 {
@@ -6,12 +7,12 @@ namespace portfolio.Models
     {
         public int CourseId { get; set; }
 
-        [Required]
-        [StringLength(20)]
+        [Required(ErrorMessage = "Course code is required.")]
+        [StringLength(20, ErrorMessage = "Course code cannot exceed 20 characters.")]
         public string CourseCode { get; set; } = string.Empty;
 
-        [Required]
-        [StringLength(150)]
+        [Required(ErrorMessage = "Course name is required.")]
+        [StringLength(150, ErrorMessage = "Course name cannot exceed 150 characters.")]
         public string CourseName { get; set; } = string.Empty;
 
         public string? Description { get; set; }

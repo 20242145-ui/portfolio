@@ -5,32 +5,112 @@
 }
 
 <section class="admin-login">
-    <div class="admin-login-panel">
-        <p class="admin-login-label">Portfolio Management</p>
-        <h1>Admin Login</h1>
-        <p class="admin-login-description">Sign in to manage the portfolio.</p>
 
-        <form asp-controller="Admin" asp-action="Login" method="post" class="admin-login-form">
-            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+    <!-- LEFT WELCOME SECTION -->
+    <div class="admin-login-welcome">
 
-            <div class="admin-login-group">
-                <label asp-for="UserNameOrEmail">Username or email</label>
-                <input asp-for="UserNameOrEmail" autocomplete="username" placeholder="Enter your username or email" />
-                <span asp-validation-for="UserNameOrEmail" class="validation-message"></span>
-            </div>
+        <div class="welcome-decoration">
+            <div class="welcome-wave welcome-wave-one"></div>
+            <div class="welcome-wave welcome-wave-two"></div>
+            <div class="welcome-wave welcome-wave-three"></div>
+        </div>
 
-            <div class="admin-login-group">
-                <label asp-for="Password">Password</label>
-                <input asp-for="Password" autocomplete="current-password" placeholder="Enter your password" />
-                <span asp-validation-for="Password" class="validation-message"></span>
-            </div>
+        <div class="admin-welcome-content">
+            <span class="welcome-line"></span>
 
-            <div class="admin-login-remember">
-                <input asp-for="RememberMe" />
-                <label asp-for="RememberMe">Remember me</label>
-            </div>
+            <p class="admin-welcome-eyebrow">
+                YOUR PORTFOLIO, YOUR STORY
+            </p>
 
-            <button type="submit" class="admin-login-button">Log In</button>
-        </form>
+            <h1>
+                Welcome
+                <em>back.</em>
+            </h1>
+
+            <p class="admin-welcome-description">
+                Manage your portfolio and showcase your work.
+            </p>
+        </div>
+
     </div>
+
+    <!-- DIVIDER -->
+    <div class="admin-login-divider"></div>
+
+    <!-- RIGHT LOGIN SECTION -->
+    <div class="admin-login-form-section">
+
+        <div class="admin-login-panel">
+
+            <p class="admin-login-label">
+                PORTFOLIO MANAGEMENT
+            </p>
+
+            <h2>Admin Login</h2>
+
+            <form asp-controller="Admin"
+                  asp-action="Login"
+                  method="post"
+                  class="admin-login-form">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="validation-summary">
+                </div>
+
+                <!-- USERNAME -->
+                <div class="admin-login-group">
+
+                    <label asp-for="UserNameOrEmail">
+                        Username or email
+                    </label>
+
+                    <input asp-for="UserNameOrEmail"
+                           autocomplete="username"
+                           placeholder="Enter your username or email" />
+
+                    <span asp-validation-for="UserNameOrEmail"
+                          class="validation-message">
+                    </span>
+
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="admin-login-group">
+
+                    <label asp-for="Password">
+                        Password
+                    </label>
+
+                    <input asp-for="Password"
+                           autocomplete="current-password"
+                           placeholder="Enter your password" />
+
+                    <span asp-validation-for="Password"
+                          class="validation-message">
+                    </span>
+
+                </div>
+
+                <!-- REMEMBER ME -->
+                <div class="admin-login-remember">
+
+                    <input asp-for="RememberMe" />
+
+                    <label asp-for="RememberMe">
+                        Remember me
+                    </label>
+
+                </div>
+
+                <!-- LOGIN BUTTON -->
+                <button type="submit" class="admin-login-button">
+                    Log In
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </section>

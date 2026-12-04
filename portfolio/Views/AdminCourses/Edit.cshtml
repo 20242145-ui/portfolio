@@ -4,48 +4,99 @@
     ViewData["Title"] = "Edit Course";
 }
 
-<section class="admin-page">
-    <div class="admin-page-header">
+<section class="admin-page edit-project-page edit-course-page">
+
+    <div class="admin-page-header edit-project-header">
         <div>
             <p class="admin-eyebrow">CONTENT MANAGEMENT</p>
             <h1>Edit Course</h1>
-            <p class="admin-page-subtitle">Update the details for this course.</p>
+            <p class="admin-page-subtitle">
+                Update your course information and description.
+            </p>
         </div>
+
+        <a asp-controller="AdminCourses"
+           asp-action="Index"
+           class="admin-cancel-button">
+            ← Back to Courses
+        </a>
     </div>
 
-    <div class="admin-form-card">
+    <div class="admin-form-card edit-project-card">
+
         <form asp-controller="AdminCourses"
               asp-action="Edit"
               asp-route-id="@Model.CourseId"
               method="post"
               class="admin-form">
 
+            @Html.AntiForgeryToken()
+
             <input asp-for="CourseId" type="hidden" />
 
-            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+            <div asp-validation-summary="ModelOnly"
+                 class="validation-summary"></div>
 
-            <div class="admin-form-group">
-                <label asp-for="CourseCode">Course Code</label>
-                <input asp-for="CourseCode" placeholder="Enter course code" />
-                <span asp-validation-for="CourseCode" class="validation-message"></span>
+            <!-- COURSE INFORMATION -->
+            <div class="edit-section-heading">
+                <p class="admin-eyebrow">01 — COURSE INFORMATION</p>
+                <h2>Course Details</h2>
+                <p>Update the basic information about this course.</p>
             </div>
 
-            <div class="admin-form-group">
-                <label asp-for="CourseName">Course Name</label>
-                <input asp-for="CourseName" placeholder="Enter course name" />
-                <span asp-validation-for="CourseName" class="validation-message"></span>
+            <div class="edit-project-fields">
+
+                <div class="admin-form-group">
+                    <label asp-for="CourseCode">Course Code</label>
+
+                    <input asp-for="CourseCode"
+                           class="form-control"
+                           placeholder="Enter course code" />
+
+                    <span asp-validation-for="CourseCode"
+                          class="validation-message"></span>
+                </div>
+
+                <div class="admin-form-group">
+                    <label asp-for="CourseName">Course Name</label>
+
+                    <input asp-for="CourseName"
+                           class="form-control"
+                           placeholder="Enter course name" />
+
+                    <span asp-validation-for="CourseName"
+                          class="validation-message"></span>
+                </div>
+
+                <div class="admin-form-group edit-full-width">
+                    <label asp-for="Description">Description</label>
+
+                    <textarea asp-for="Description"
+                              class="form-control"
+                              rows="5"
+                              placeholder="Enter a short course description"></textarea>
+
+                    <span asp-validation-for="Description"
+                          class="validation-message"></span>
+                </div>
+
             </div>
 
-            <div class="admin-form-group">
-                <label asp-for="Description">Description</label>
-                <textarea asp-for="Description" rows="5" placeholder="Enter a short description"></textarea>
-                <span asp-validation-for="Description" class="validation-message"></span>
+            <!-- FORM ACTIONS -->
+            <div class="admin-form-actions edit-project-actions">
+
+                <button type="submit" class="admin-primary-button">
+                    Save Changes
+                </button>
+
+                <a asp-controller="AdminCourses"
+                   asp-action="Index"
+                   class="admin-cancel-button">
+                    Cancel
+                </a>
+
             </div>
 
-            <div class="admin-form-actions">
-                <button type="submit" class="admin-primary-button">Save Changes</button>
-                <a asp-controller="AdminCourses" asp-action="Index" class="admin-cancel-button">Cancel</a>
-            </div>
         </form>
     </div>
 </section>

@@ -4,68 +4,113 @@
     ViewData["Title"] = "Courses";
 }
 
-<section class="courses-hero">
-    <div class="courses-hero-content">
-        <p class="courses-eyebrow">MY ACADEMIC JOURNEY</p>
-        <h1>Courses &amp; <span>Learning.</span></h1>
-        <p class="courses-hero-description">
-            Every course is an opportunity to discover something new,
-            develop my understanding, and build practical experience.
-        </p>
-        <a href="#my-courses" class="courses-hero-button">
-            Explore My Courses <span aria-hidden="true">→</span>
-        </a>
-    </div>
+<div class="courses-page">
 
-    <div class="courses-hero-image" role="img" aria-label="Study desk with a laptop"></div>
-</section>
+    <!-- HERO SECTION -->
+    <section class="courses-hero">
 
-<section class="courses-list-section" id="my-courses">
-    <div class="courses-list-heading">
-        <div>
-            <p class="courses-eyebrow">EXPLORE MY STUDIES</p>
-            <h2>My Courses</h2>
+        <div class="courses-hero-content">
+
+            <p class="courses-eyebrow">MY ACADEMIC JOURNEY</p>
+
+            <h1>
+                Courses &amp; <span>Learning.</span>
+            </h1>
+
+            <p class="courses-hero-description">
+                Every course is an opportunity to discover something new,
+                develop my understanding, and build practical experience.
+            </p>
+
+            <a href="#my-courses" class="courses-hero-button">
+                Explore My Courses
+                <span aria-hidden="true">→</span>
+            </a>
+
         </div>
 
-        <span class="courses-count">@Model.Count Courses</span>
-    </div>
+    </section>
 
-    @if (Model == null || Model.Count == 0)
-    {
-        <div class="courses-empty-state">
-            <h3>No courses available yet.</h3>
-            <p>Course information will appear here once added.</p>
-        </div>
-    }
-    else
-    {
-        <div class="courses-card-grid">
-            @foreach (var course in Model)
+    <!-- COURSES SECTION -->
+    <section class="courses-list-section" id="my-courses">
+
+        <div class="courses-list-container">
+
+            <!-- SECTION HEADING -->
+            <div class="courses-list-heading">
+
+                <div>
+                    <p class="courses-eyebrow">EXPLORE MY STUDIES</p>
+                    <h2>My Courses</h2>
+                </div>
+
+                <span class="courses-count">
+                    <span aria-hidden="true">▱</span>
+                    @Model.Count Courses
+                </span>
+
+            </div>
+
+            @if (Model == null || Model.Count == 0)
             {
-                <article class="modern-course-card">
-                    <div class="modern-course-image">
-                        <span class="modern-course-code">@course.CourseCode</span>
-                    </div>
-
-                    <div class="modern-course-content">
-                        <p class="modern-course-category">COURSE</p>
-                        <h3>@course.CourseName</h3>
-
-                        <p class="modern-course-description">
-                            @(string.IsNullOrWhiteSpace(course.Description)
-                                ? "Explore the projects and activities completed for this course."
-                                : course.Description)
-                        </p>
-
-                        <a asp-controller="Projects"
-                           asp-action="ByCourse"
-                           asp-route-id="@course.CourseId"
-                           class="modern-course-link">
-                            Explore Course <span aria-hidden="true">→</span>
-                        </a>
-                    </div>
-                </article>
+                <div class="courses-empty-state">
+                    <h3>No courses available yet.</h3>
+                    <p>Course information will appear here once added.</p>
+                </div>
             }
+            else
+            {
+                <!-- COURSE CARDS -->
+                <div class="courses-card-grid">
+
+                    @foreach (var course in Model)
+                    {
+                        <article class="modern-course-card">
+
+                            <!-- COURSE IMAGE -->
+                            <div class="modern-course-image">
+
+                                <span class="modern-course-code">
+                                    @course.CourseCode
+                                </span>
+
+                            </div>
+
+                            <!-- COURSE DETAILS -->
+                            <div class="modern-course-content">
+
+                                <p class="modern-course-category">
+                                    COURSE
+                                </p>
+
+                                <h3>@course.CourseName</h3>
+
+                                <p class="modern-course-description">
+                                    @(string.IsNullOrWhiteSpace(course.Description)
+                                        ? "Explore the projects and activities completed for this course."
+                                        : course.Description)
+                                </p>
+
+                                <a asp-controller="Projects"
+                                   asp-action="ByCourse"
+                                   asp-route-id="@course.CourseId"
+                                   class="modern-course-link">
+
+                                    Explore Course
+                                    <span aria-hidden="true">→</span>
+
+                                </a>
+
+                            </div>
+
+                        </article>
+                    }
+
+                </div>
+            }
+
         </div>
-    }
-</section>
+
+    </section>
+
+</div>

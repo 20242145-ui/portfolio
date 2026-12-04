@@ -1,58 +1,97 @@
-﻿@{
+﻿
+@{
     ViewData["Title"] = "About Me";
 }
 
-<section class="page-banner">
-    <div class="container">
-        <p class="eyebrow">01 — GET TO KNOW ME</p>
-        <h1 class="section-title">About <em>Me.</em></h1>
-        <p class="section-description">
-            Get to know the person behind the projects, experiences, and
-            continuous learning journey.
-        </p>
-    </div>
-</section>
+<div class="about-page">
 
-<section class="section-padding">
-    <div class="container">
-        <div class="row align-items-center g-5">
-            <div class="col-lg-5">
-                <div class="about-image">
-                    <img src="~/images/about-me.jpeg" alt="Photo of Ryza" />
-                </div>
-            </div>
-
-            <div class="col-lg-7 about-content">
-                <p class="eyebrow">HELLO, I'M RYZA</p>
-
-                <h2 class="section-title">
-                    Learning with purpose, <em>growing with passion.</em>
-                </h2>
-
-                <p>
-                    I am an Information Technology student who enjoys learning
-                    about technology and discovering how it can solve real-world
-                    problems.
-                </p>
-
-                <p>
-                    Throughout my academic journey, I have worked on different
-                    activities and projects that helped me develop my technical
-                    knowledge, creativity, and problem-solving skills.
-                </p>
-
-                <p>
-                    This portfolio showcases my academic experiences, projects,
-                    and progress as I continue to learn and grow in the field of
-                    Information Technology.
-                </p>
-
-                <a asp-controller="Projects"
-                   asp-action="Index"
-                   class="course-link">
-                    EXPLORE MY WORK <span>→</span>
-                </a>
-            </div>
+    <!-- ABOUT BANNER -->
+    <section class="page-banner about-hero">
+        <div class="container about-hero-content">
+            <p class="eyebrow">01 — GET TO KNOW ME</p>
+            <h1 class="section-title">About <em>Me.</em></h1>
+            <p class="section-description">
+                Get to know the person behind the projects, experiences,
+                and continuous learning journey.
+            </p>
         </div>
-    </div>
-</section>
+    </section>
+
+    <!-- ABOUT INTRODUCTION -->
+    <section class="about-main-section">
+        <div class="container">
+
+            <div class="row align-items-center g-4 g-lg-5">
+
+                <!-- PROFILE IMAGE -->
+                <div class="col-lg-4">
+                    <div class="about-photo-frame">
+                        <img src="~/images/about-me.jpeg"
+                             alt="Photo of Ryza"
+                             class="about-profile-photo" />
+                    </div>
+                </div>
+
+                <!-- INTRODUCTION -->
+                <div class="col-lg-5 about-introduction">
+                    <p class="eyebrow">HELLO, I'M RYZA</p>
+
+                    <h2 class="about-main-title">
+                        Learning with purpose,
+                        <em>growing with passion.</em>
+                    </h2>
+
+                    <p>
+                        I am an Information Technology student who enjoys
+                        learning about technology and discovering how it
+                        can solve real-world problems.
+                    </p>
+
+                    <p>
+                        Throughout my academic journey, I have worked on
+                        different activities and projects that helped me
+                        develop my technical knowledge, creativity, and
+                        problem-solving skills.
+                    </p>
+
+                    <div class="about-action-buttons">
+                        <a asp-controller="Projects"
+                           asp-action="Index"
+                           class="about-primary-button">
+                            View My Projects <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- PROFILE DETAILS -->
+                <div class="col-lg-3">
+                    <div class="about-profile-card">
+                        <div class="about-profile-heading">
+                            <span class="about-profile-icon">♙</span>
+                            <h3>Profile</h3>
+                        </div>
+
+                        <div class="about-profile-item">
+                            <span class="about-detail-icon">⌂</span>
+                            <span class="about-detail-label">Course</span>
+                            <span class="about-detail-value">
+                                BSIT – Networking and Cybersecurity
+                            </span>
+                        </div>
+
+                        <div class="about-profile-item">
+                            <span class="about-detail-icon">⌖</span>
+                            <span class="about-detail-label">Location</span>
+                            <span class="about-detail-value">
+                                Baguio City
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+</div>

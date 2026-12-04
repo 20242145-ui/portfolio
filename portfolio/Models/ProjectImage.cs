@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿
+using System.ComponentModel.DataAnnotations;
 
 namespace portfolio.Models
 {
@@ -6,11 +7,15 @@ namespace portfolio.Models
     {
         public int ImageId { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Project ID is required.")]
+        [Range(1, int.MaxValue, ErrorMessage = "Invalid project ID.")]
         public int ProjectId { get; set; }
 
-        [Required]
-        [Url]
+        [Required(ErrorMessage = "Image URL is required.")]
+        [Url(ErrorMessage = "Please enter a valid image URL.")]
+        [RegularExpression(
+            @"^https?://\S+$",
+            ErrorMessage = "Image URL must begin with http:// or https://.")]
         public string ImageUrl { get; set; } = string.Empty;
     }
 }

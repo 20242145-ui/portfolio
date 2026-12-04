@@ -1,72 +1,239 @@
-﻿@model portfolio.Models.Project
+﻿
+@model portfolio.Models.Project
 
 @{
     ViewData["Title"] = "Edit Project";
-    var courses = ViewBag.Courses as List<portfolio.Models.Course>;
+
+    var courses = ViewBag.Courses as List<portfolio.Models.Course>
+        ?? new List<portfolio.Models.Course>();
+
+    var images = ViewBag.Images as List<portfolio.Models.ProjectImage>
+        ?? new List<portfolio.Models.ProjectImage>();
+
+    var imageUrls = ViewBag.ImageUrls as string ?? "";
 }
 
-<section class="admin-page">
-    <div class="admin-page-header">
+<section class="admin-page edit-project-page">
+
+    <div class="admin-page-header edit-project-header">
         <div>
             <p class="admin-eyebrow">PORTFOLIO MANAGEMENT</p>
             <h1>Edit Project</h1>
-            <p class="admin-page-subtitle">Update the details for this project.</p>
+            <p class="admin-page-subtitle">
+                Update project details and manage its images.
+            </p>
         </div>
+
+        <a asp-action="Index" class="admin-cancel-button">
+            ← Back to Projects
+        </a>
     </div>
 
-    <div class="admin-form-card">
-        <form asp-action="Edit" asp-route-id="@Model.ProjectId" method="post" class="admin-form">
+    <div class="admin-form-card edit-project-card">
+
+        <form asp-action="Edit"
+              asp-route-id="@Model.ProjectId"
+              method="post"
+              class="admin-form">
+
+            @Html.AntiForgeryToken()
+
             <input asp-for="ProjectId" type="hidden" />
 
-            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+            <div asp-validation-summary="All"
+                 class="validation-summary"></div>
 
-            <div class="admin-form-group">
-                <label asp-for="Title"></label>
-                <input asp-for="Title" placeholder="Enter project title" />
-                <span asp-validation-for="Title" class="validation-message"></span>
+            <!-- PROJECT INFORMATION -->
+            <div class="edit-section-heading">
+                <p class="admin-eyebrow">01 — PROJECT INFORMATION</p>
+                <h2>Project Details</h2>
+                <p>Update the basic information about your project.</p>
             </div>
 
-            <div class="admin-form-group">
-                <label asp-for="CourseId">Course</label>
-                <select asp-for="CourseId">
-                    <option value="">Select a course</option>
-                    @if (courses != null)
-                    {
+            <div class="edit-project-fields">
+
+                <div class="admin-form-group">
+                    <label asp-for="Title">Project Title</label>
+                    <input asp-for="Title"
+                           class="form-control"
+                           placeholder="Enter project title" />
+                    <span asp-validation-for="Title"
+                          class="validation-message"></span>
+                </div>
+
+                <div class="admin-form-group">
+                    <label asp-for="CourseId">Course</label>
+
+                    <select asp-for="CourseId" class="form-select">
+                        <option value="">Select a course</option>
+
                         @foreach (var course in courses)
                         {
-                            <option value="@course.CourseId">@course.CourseCode - @course.CourseName</option>
+                            <option value="@course.CourseId">
+                                @course.CourseCode - @course.CourseName
+                            </option>
                         }
+                    </select>
+
+                    <span asp-validation-for="CourseId"
+                          class="validation-message"></span>
+                </div>
+
+                <div class="admin-form-group">
+                    <label asp-for="Category">Category</label>
+
+                    <select asp-for="Category" class="form-select">
+                        <option value="">Select a category</option>
+                        <option value="Course Project">Course Project</option>
+                        <option value="Portfolio">Portfolio</option>
+                        <option value="Activities">Activities</option>
+                    </select>
+
+                    <span asp-validation-for="Category"
+                          class="validation-message"></span>
+                </div>
+
+                <div class="admin-form-group">
+                    <label asp-for="ProjectUrl">Project URL</label>
+
+                    <input asp-for="ProjectUrl"
+                           type="url"
+                           class="form-control"
+                           placeholder="https://..." />
+
+                    <span asp-validation-for="ProjectUrl"
+                          class="validation-message"></span>
+                </div>
+
+                <div class="admin-form-group edit-full-width">
+                    <label asp-for="Description">Description</label>
+
+                    <textarea asp-for="Description"
+                              class="form-control"
+                              rows="5"
+                              placeholder="Describe your project"></textarea>
+
+                    <span asp-validation-for="Description"
+                          class="validation-message"></span>
+                </div>
+
+            </div>
+
+            <div class="edit-section-divider"></div>
+
+            <!-- EXISTING IMAGES -->
+            <div class="edit-section-heading">
+                <p class="admin-eyebrow">02 — IMAGE MANAGEMENT</p>
+                <h2>Existing Project Images</h2>
+                <p>Select the images you want to remove.</p>
+            </div>
+
+            @if (images.Count > 0)
+            {
+                <div class="admin-image-grid edit-existing-image-grid">
+
+                    @foreach (var image in images)
+                    {
+                        <div class="admin-image-card">
+
+                            <div class="admin-image-preview">
+                                <img src="@image.ImageUrl"
+                                     alt="Project image"
+                                     loading="lazy" />
+                            </div>
+
+                            
+<input type="checkbox"
+       class="edit-image-remove-checkbox"
+       name="removeImageIds"
+       value="@image.ImageId"
+       id="removeImage_@image.ImageId" />
+
+<label for="removeImage_@image.ImageId"
+       class="edit-image-trash-button"
+       title="Remove image"
+       aria-label="Remove image">
+    <svg viewBox="0 0 24 24"
+         width="19"
+         height="19"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
+        <path d="M3 6h18" />
+        <path d="M8 6V4h8v2" />
+        <path d="m19 6-1 14H6L5 6" />
+        <path d="M10 11v5M14 11v5" />
+    </svg>
+</label>
+
+
+                        </div>
                     }
-                </select>
-                <span asp-validation-for="CourseId" class="validation-message"></span>
+
+                </div>
+            }
+            else
+            {
+                <div class="edit-no-images">
+                    <p>No existing images for this project.</p>
+                </div>
+            }
+
+            <div class="edit-section-divider"></div>
+
+            <!-- ADD NEW IMAGES -->
+            <div class="edit-section-heading">
+                <p class="admin-eyebrow">03 — ADDITIONAL IMAGES</p>
+                <h2>Add New Images</h2>
+                <p>Enter one image URL per line.</p>
             </div>
 
-            <div class="admin-form-group">
-                <label asp-for="Category"></label>
-                <input asp-for="Category" placeholder="e.g. Web Development" />
-                <span asp-validation-for="Category" class="validation-message"></span>
+            <div class="admin-form-group edit-full-width">
+
+                <label for="imageUrls">New Image URLs</label>
+
+                <textarea id="imageUrls"
+                          name="imageUrls"
+                          class="form-control"
+                          rows="5"
+                          placeholder="Paste image URLs here, one URL per line">@imageUrls</textarea>
+
+                <small>
+                    Leave blank if you do not want to add new images.
+                </small>
+
+                <span class="validation-message" id="imageUrlsError"></span>
+
             </div>
 
-            <div class="admin-form-group">
-                <label asp-for="Description"></label>
-                <textarea asp-for="Description" rows="5" placeholder="Describe your project"></textarea>
-                <span asp-validation-for="Description" class="validation-message"></span>
+            <div id="imagePreview"
+                 class="admin-image-grid edit-new-image-grid">
             </div>
 
-            <div class="admin-form-group">
-                <label asp-for="ProjectUrl">Project URL</label>
-                <input asp-for="ProjectUrl" placeholder="https://..." />
-                <span asp-validation-for="ProjectUrl" class="validation-message"></span>
+            <!-- FORM ACTIONS -->
+            <div class="admin-form-actions edit-project-actions">
+
+                <button type="submit" class="admin-primary-button">
+                    Save Changes
+                </button>
+
+                <a asp-action="Index" class="admin-cancel-button">
+                    Cancel
+                </a>
+
             </div>
 
-            <div class="admin-form-actions">
-                <button type="submit" class="admin-primary-button">Save Changes</button>
-                <a asp-action="Index" class="admin-cancel-button">Cancel</a>
-            </div>
         </form>
+
     </div>
+
 </section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/project-image-preview.js"
+            asp-append-version="true"></script>
 }
