@@ -17,12 +17,23 @@
 
     <div class="admin-page-header">
         <div>
+            <a asp-controller="Admin"
+               asp-action="Index"
+               class="admin-back-button">
+                <span>←</span> Back to Dashboard
+            </a>
+
             <p class="admin-eyebrow">PORTFOLIO MANAGEMENT</p>
             <h1>Manage Projects</h1>
             <p class="admin-page-subtitle">
                 View, organize, and manage the projects displayed on your portfolio.
             </p>
         </div>
+
+        <a asp-action="Create" class="admin-primary-button">
+            + Add Project
+        </a>
+    </div>
 
         <a asp-action="Create" class="admin-primary-button">
             + Add Project

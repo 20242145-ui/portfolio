@@ -5,17 +5,34 @@
 }
 
 <section class="admin-page">
+   
     <div class="admin-page-header">
+
         <div>
+            <a asp-controller="Admin"
+               asp-action="Index"
+               class="admin-back-button">
+                <span>←</span> Back to Dashboard
+            </a>
+
             <p class="admin-eyebrow">CONTENT MANAGEMENT</p>
+
             <h1>Manage Courses</h1>
-            <p class="admin-page-subtitle">Add and manage the courses shown on your portfolio.</p>
+
+            <p class="admin-page-subtitle">
+                Add and manage the courses shown on your portfolio.
+            </p>
         </div>
 
-        <a asp-controller="AdminCourses" asp-action="Create" class="admin-primary-button">
+        <a asp-controller="AdminCourses"
+           asp-action="Create"
+           class="admin-primary-button">
             + Add Course
         </a>
+
     </div>
+
+
 
     @if (TempData["Success"] is string success)
     {
@@ -72,7 +89,8 @@
                                            class="admin-action-button">
                                             Edit
                                         </a>
-
+                                      
+                                        <!------------------------------------------------------------------------------------------------------------->
                                         <form asp-controller="AdminCourses"
                                               asp-action="Delete"
                                               asp-route-id="@course.CourseId"
@@ -92,7 +110,5 @@
         }
     </div>
 
-    <a asp-controller="Admin" asp-action="Index" class="admin-back-link">
-        ← Back to Admin Dashboard
-    </a>
+   
 </section>

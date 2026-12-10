@@ -8312,6 +8312,70 @@ body:has(.admin-login) {
     }
 }
 
+.admin-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 24px;
+    padding: 10px 18px;
+    border: 1px solid rgba(217, 138, 158, 0.4);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.025);
+    color: #e9a1b2;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+    .admin-back-button:hover {
+        background: rgba(217, 138, 158, 0.15);
+        border-color: #e9a1b2;
+        color: #fff0ed;
+        transform: translateX(-4px);
+    }
+.admin-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 24px;
+    padding: 10px 18px;
+    border: 1px solid rgba(217, 138, 158, 0.4);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.025);
+    color: #e9a1b2;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+    .admin-back-button:hover {
+        background: rgba(217, 138, 158, 0.15);
+        border-color: #e9a1b2;
+        color: #fff0ed;
+        transform: translateX(-4px);
+    }
+.course-back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 22px;
+    padding: 9px 18px;
+    border: 1px solid rgba(217, 138, 158, 0.4);
+    border-radius: 30px;
+    color: #e9a1b2;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+    .course-back-button:hover {
+        background: rgba(217, 138, 158, 0.15);
+        color: #fff0ed;
+        transform: translateX(-4px);
+    }
 
 
 

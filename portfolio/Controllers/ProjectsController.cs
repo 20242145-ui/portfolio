@@ -37,6 +37,7 @@ namespace portfolio.Controllers
             return View(projects);
         }
 
+
         public async Task<IActionResult> ByCourse(int id)
         {
             var courses = await _courseRepository.GetAllAsync();
@@ -49,11 +50,22 @@ namespace portfolio.Controllers
 
             var projects = await _projectRepository.GetByCourseIdAsync(id);
 
+            // Load images for each project in this course.
+            var projectImages = new Dictionary<int, List<ProjectImage>>();
+
+            foreach (var project in projects)
+            {
+                projectImages[project.ProjectId] =
+                    await _imageRepository.GetByProjectIdAsync(project.ProjectId);
+            }
+
+            ViewBag.ProjectImages = projectImages;
             ViewBag.CourseName = course.CourseName;
             ViewBag.CourseCode = course.CourseCode;
 
             return View(projects);
         }
+
 
         public async Task<IActionResult> Details(int id)
         {

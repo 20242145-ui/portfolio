@@ -1,39 +1,345 @@
-﻿@model List<portfolio.Models.Project>
+﻿
+@model List<portfolio.Models.Project>
 
 @{
-    ViewData["Title"] = "Course Projects";
+    ViewData["Title"] = ViewBag.CourseName + " Projects";
+
+    var projectImages = ViewBag.ProjectImages
+        as Dictionary<int, List<portfolio.Models.ProjectImage>>
+        ?? new Dictionary<int, List<portfolio.Models.ProjectImage>>();
+
+    var courseCode = ViewBag.CourseCode as string ?? "";
 }
 
-<div class="container mt-4">
-    <h1>@ViewBag.CourseName</h1>
-    <p>Projects and activities completed under this course.</p>
+<!-- COURSE PROJECTS HERO -->
+<section class="projects-hero">
+    <div class="projects-hero-decoration" aria-hidden="true">
+        <span>✿</span>
+        <span>✧</span>
+        <span>❀</span>
+    </div>
 
-    @if (Model.Count == 0)
-    {
-        <p>No projects available for this course yet.</p>
-    }
-    else
-    {
-        <div class="row">
-            @foreach (var project in Model)
-            {
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <span class="badge bg-secondary">@project.Category</span>
-                            <h5 class="card-title mt-2">@project.Title</h5>
-                            <p class="card-text">@project.Description</p>
+    <div class="container projects-hero-content">
 
-                            <a asp-controller="Projects"
-                               asp-action="Details"
-                               asp-route-id="@project.ProjectId"
-                               class="btn btn-primary">
-                                View Details
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            }
+    <a asp-controller="Courses"
+       asp-action="Index"
+       class="course-back-button">
+        ← Back
+    </a>
+
+    <p class="eyebrow">
+        03 — MY WORK & EXPERIENCES
+    </p>
+
+    <h1 class="section-title">
+</section>
+
+<!-- COURSE PROJECT GALLERY -->
+<section class="projects-gallery">
+    <div class="container">
+
+        <!-- GALLERY HEADING -->
+        <div class="projects-heading">
+
+            <div>
+                <p class="eyebrow">EXPLORE THIS COURSE</p>
+
+                <h2 class="section-title">Selected Works</h2>
+
+                <p class="projects-heading-description">
+                    A collection of projects and activities from
+                    @ViewBag.CourseName.
+                </p>
+            </div>
+
+            <span class="course-count" id="projectResultCount">
+                @Model.Count project(s)
+            </span>
+
         </div>
-    }
+
+        <!-- CATEGORY FILTERS -->
+        <div class="project-filter-list" aria-label="Filter projects">
+
+            <button type="button"
+                    class="project-filter active"
+                    data-filter="all">
+                All
+            </button>
+
+            <button type="button"
+                    class="project-filter"
+                    data-filter="course project">
+                Course Project
+            </button>
+
+            <button type="button"
+                    class="project-filter"
+                    data-filter="portfolio">
+                Portfolio
+            </button>
+
+            <button type="button"
+                    class="project-filter"
+                    data-filter="activities">
+                Activities
+            </button>
+
+        </div>
+
+        <!-- PROJECTS -->
+        @if (Model.Count == 0)
+        {
+            <div class="empty-state">
+                <h3>No projects available yet.</h3>
+                <p>
+                    Projects for this course will appear here once
+                    they are added.
+                </p>
+            </div>
+        }
+        else
+        {
+            <div class="projects-grid" id="projectsGrid">
+
+                @foreach (var project in Model)
+                {
+                    var images = projectImages.ContainsKey(project.ProjectId)
+                        ? projectImages[project.ProjectId]
+                        : null;
+
+                    var previewImage = images?.FirstOrDefault();
+
+                    var categoryFilter = (project.Category ?? "")
+                        .Trim()
+                        .ToLowerInvariant();
+
+                    <article class="project-gallery-card"
+                             data-category="@categoryFilter">
+
+                        <!-- PROJECT IMAGE -->
+                        <div class="project-card-visual">
+
+                            @if (previewImage != null)
+                            {
+                                <img src="@previewImage.ImageUrl"
+                                     alt="Preview of @project.Title"
+                                     class="project-card-image"
+                                     loading="lazy" />
+                            }
+                            else
+                            {
+                                <div class="project-card-placeholder">
+                                    <span>✿</span>
+                                    <h3>@project.Title</h3>
+                                </div>
+                            }
+
+                        </div>
+
+                        <!-- PROJECT INFORMATION -->
+                        <div class="project-card-content">
+
+                            <div class="project-card-meta">
+
+                                <span class="project-visual-category">
+                                    @project.Category
+                                </span>
+
+                                <span class="project-course-code">
+                                    @courseCode
+                                </span>
+
+                            </div>
+
+                            <h3>@project.Title</h3>
+
+                            <p class="project-card-description">
+                                @(string.IsNullOrWhiteSpace(project.Description)
+                                    ? "An academic activity completed as part of my learning journey."
+                                    : project.Description)
+                            </p>
+
+                            <div class="project-card-action">
+
+                                @if (!string.IsNullOrWhiteSpace(project.ProjectUrl))
+                                {
+                                    <button type="button"
+                                            class="project-view-button project-preview-trigger"
+                                            data-project-url="@project.ProjectUrl">
+                                        VIEW PROJECT
+                                        <span aria-hidden="true">→</span>
+                                    </button>
+                                }
+                                else
+                                {
+                                    <a asp-controller="Projects"
+                                       asp-action="Details"
+                                       asp-route-id="@project.ProjectId"
+                                       class="project-view-button">
+                                        VIEW DETAILS
+                                        <span aria-hidden="true">→</span>
+                                    </a>
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+
+            <!-- NO FILTER RESULTS -->
+            <div class="projects-filter-empty"
+                 id="projectsFilterEmpty"
+                 hidden>
+                <h3>No projects found.</h3>
+                <p>There are no projects under this category yet.</p>
+            </div>
+        }
+
+    </div>
+</section>
+
+<!-- PROJECT URL PREVIEW MODAL -->
+<div class="project-preview-modal"
+     id="projectPreviewModal"
+     aria-hidden="true">
+
+    <div class="project-preview-backdrop"
+         id="projectPreviewBackdrop">
+    </div>
+
+    <div class="project-preview-dialog"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Project preview">
+
+        <div class="project-preview-toolbar">
+            <span>PROJECT PREVIEW</span>
+
+            <div class="project-preview-actions">
+
+                <a id="projectPreviewExternal"
+                   href="#"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Open in new tab ↗
+                </a>
+
+                <button type="button"
+                        id="closeProjectPreview"
+                        aria-label="Close preview">
+                    &times;
+                </button>
+
+            </div>
+        </div>
+
+        <div class="project-preview-content">
+
+            <iframe id="projectPreviewFrame"
+                    title="Project URL preview"
+                    src="about:blank"
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    allowfullscreen>
+            </iframe>
+
+            <div id="projectPreviewFallback"
+                 class="project-preview-fallback"
+                 hidden>
+
+                <h2>Preview unavailable</h2>
+
+                <p>
+                    This website does not allow embedded previews.
+                    You can open it in a new browser tab instead.
+                </p>
+
+                <a id="projectPreviewFallbackLink"
+                   href="#"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    OPEN PROJECT ↗
+                </a>
+
+            </div>
+
+        </div>
+    </div>
 </div>
+
+@section Scripts {
+
+    <script src="~/js/project-url-preview.js"
+            asp-append-version="true"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const filterButtons =
+                document.querySelectorAll(".project-filter");
+
+            const projectCards =
+                document.querySelectorAll(".project-gallery-card");
+
+            const resultCount =
+                document.getElementById("projectResultCount");
+
+            const emptyMessage =
+                document.getElementById("projectsFilterEmpty");
+
+            filterButtons.forEach(function (button) {
+
+                button.addEventListener("click", function () {
+
+                    const selectedFilter =
+                        button.getAttribute("data-filter");
+
+                    let visibleCount = 0;
+
+                    filterButtons.forEach(function (item) {
+                        item.classList.remove("active");
+                    });
+
+                    button.classList.add("active");
+
+                    projectCards.forEach(function (card) {
+
+                        const category =
+                            card.getAttribute("data-category");
+
+                        const matches =
+                            selectedFilter === "all" ||
+                            category === selectedFilter;
+
+                        if (matches) {
+                            card.removeAttribute("hidden");
+                            visibleCount++;
+                        } else {
+                            card.setAttribute("hidden", "");
+                        }
+                    });
+
+                    if (resultCount) {
+                        resultCount.textContent =
+                            visibleCount + " project(s)";
+                    }
+
+                    if (emptyMessage) {
+                        if (visibleCount === 0) {
+                            emptyMessage.removeAttribute("hidden");
+                        } else {
+                            emptyMessage.setAttribute("hidden", "");
+                        }
+                    }
+
+                });
+
+            });
+
+        });
+    </script>
+}
