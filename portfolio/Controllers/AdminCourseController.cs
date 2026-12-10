@@ -119,7 +119,7 @@ namespace portfolio.Controllers
                 return View(course);
             }
         }
-       //----------------------------------------------------------------------------------------------
+       
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)
@@ -148,6 +148,6 @@ namespace portfolio.Controllers
 
             return RedirectToAction(nameof(Index));
         }
-        //--------------------------------------------------------------------------------------------------
+        
     }
 }
